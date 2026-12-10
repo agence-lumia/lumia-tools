@@ -46,14 +46,14 @@ Three tables, `{prefix}lumia_mcp_clients`, `lumia_mcp_connections` and `lumia_mc
 The MCP spec (2026-07-28) asks for Client ID Metadata Documents: the `client_id` is an HTTPS URL whose JSON describes the client. Fetching it means making the site issue a request to a URL chosen by whoever opens `/authorize`, i.e. anyone. The guards, in order, before any byte leaves the server:
 
 1. **URL shape**: `https`, no userinfo, no fragment, port absent or 443, a path beyond `/` without dot segments, a fully qualified DNS name (IPv4 and IPv6 literals and single-label names such as `localhost` refused: an IP literal would skip the resolution check).
-2. **Trusted publisher** (default on): a host outside `lumia_mcp_connect_trusted_publishers` (default `['claude.ai']`) is refused with a clear message naming it, **before any fetch**.
+2. **Trusted publisher** (default on): a host outside `lumia_mcp_connect_trusted_publishers` (default `['claude.ai', 'chatgpt.com']`) is refused with a clear message naming it, **before any fetch**.
 3. **Cache**: a fresh row in the clients table is used as is. TTL from `Cache-Control: max-age`, clamped to 5 minutes to 1 day (the floor protects the budget from `max-age=0`), one hour without it.
 4. **Negative cache**: a failing URL is not fetched again for 60 seconds, so reloading the authorize link does not spend the budget.
 5. **Global budget**: 20 fetches per minute for the whole site (fixed window in a transient, approximate on purpose). Without a cap the public endpoint would turn the site into a request relay.
 6. **Resolution**: A and AAAA records; **any** non-public address refuses the host (one private record is enough, the resolver could hand it out at connection time). `filter_var()` ranges vary between PHP versions and do not look inside IPv6 addresses embedding an IPv4 one, so carrier-grade NAT, documentation and benchmark ranges, IPv4-mapped (`::ffff:`), NAT64 and 6to4 are checked explicitly, with the embedded address checked in turn.
 7. **Pinned request**: `CURLOPT_RESOLVE` set through a one-shot `http_api_curl` action pins the connection to the checked address. It is the only way to pin with the HTTP API: without cURL the fetch is refused (the request would resolve again, a DNS rebinding window), and an answer that did not go through the pin is discarded. `wp_safe_remote_get()` with 5 s timeout, no redirect, 64 KiB limit, `sslverify`. `limit_response_size` truncates silently: a body that fills the limit is refused rather than parsed.
 
-The document must carry `client_id` equal to the URL, non-empty `redirect_uris` (absolute `https`, or loopback `http`), and `token_endpoint_auth_method` absent or `none` (public clients only). Unknown fields and unsupported grant types are **ignored, never rejected**. `logo_uri` and `client_uri` are kept only in `https`.
+The document must carry `client_id` equal to the URL, non-empty `redirect_uris` (absolute `https`, or loopback `http`), and the ability to authenticate as a public client: `none` in `token_endpoint_auth_methods_supported`, or else `token_endpoint_auth_method` absent or `none` (see ChatGPT below). Unknown fields and unsupported grant types are **ignored, never rejected**. `logo_uri` and `client_uri` are kept only in `https`.
 
 **Redirect URIs** are exactly those of the fetched document, matched as exact strings, except loopback URIs (`localhost`, `127.0.0.1`, `[::1]`), where the port is ignored (RFC 8252 §7.3: Claude Code listens on an ephemeral port); host, path and query must still match. No list of Claude callbacks is hard-coded: the day Anthropic adds `claude.com`, its document will say so.
 
@@ -70,6 +70,19 @@ Captured by the `/authorize` spy of the spike on boilerplate (claude.ai web, 202
 - `https://claude.com/api/mcp/auth_callback` is **not** in use yet, hence the rule above (accept exactly the `redirect_uris` of the fetched document).
 - Claude added `offline_access` to the challenge's `scope="mcp"` on its own, because the authorization server metadata lists it.
 - The claude.ai "Add custom connector" dialog read the discovery documents before connecting: it showed "Sign in now" and "Use Claude's published identity (CIMD)" as **Detected**. It also lets a user add up to four static request headers sent alongside the OAuth token.
+
+### What ChatGPT sends
+
+Read from its published document (2026-12-10) and the OpenAI docs (developers.openai.com/plugins/build/auth):
+
+| Client | `client_id` (CIMD URL) | `redirect_uris` in its metadata |
+|---|---|---|
+| ChatGPT | `https://chatgpt.com/oauth/client.json` (`client_name` "ChatGPT") | `https://chatgpt.com/connector_platform_oauth_redirect` only |
+
+- **Pitfall that blocked it until #74**: the document says `token_endpoint_auth_method: private_key_jwt` (its preference) and lists `token_endpoint_auth_methods_supported: ["none", "private_key_jwt"]`. Refusing any preference other than `none` refused ChatGPT outright. It chooses among the methods our metadata advertises (`none` only), so `none` in its list is enough.
+- That stable `client_id` and redirect are used only because the server meets the RFC 9207 requirements: `authorization_response_iss_parameter_supported: true`, `issuer` identical to `authorization_servers` in the protected-resource metadata, and `iss` in every authorization response, success and error. Without them ChatGPT switches to per-connector URLs (`https://chatgpt.com/oauth/{callback_id}/client.json`, `https://chatgpt.com/connector/oauth/{callback_id}`): same publisher, still accepted, but do not drop `iss`.
+- It sends `resource` on both the authorize and token requests, and PKCE `S256`.
+- `chatgpt.com` sits behind Cloudflare: the fetch with our user agent answers `200` from the VPS (checked 2026-12-10). If it ever starts answering a challenge page, the CIMD fetch fails with the "unreachable" message.
 
 ### DCR
 

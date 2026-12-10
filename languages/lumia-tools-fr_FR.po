@@ -6101,8 +6101,8 @@ msgstr "L'application ne s'est pas identifiée avec un identifiant client valide
 
 #. translators: %s: host name of the application that asked for the connection.
 #: includes/Modules/McpConnect/ClientRegistry.php:129
-msgid "This site only accepts connections from Claude. The application asking to connect is published by %s, which is not a trusted publisher."
-msgstr "Ce site n'accepte que les connexions de Claude. L'application qui demande à se connecter est publiée par %s, qui n'est pas un fournisseur de confiance."
+msgid "This site only accepts connections from Claude and ChatGPT. The application asking to connect is published by %s, which is not a trusted publisher."
+msgstr "Ce site n'accepte que les connexions de Claude et de ChatGPT. L'application qui demande à se connecter est publiée par %s, qui n'est pas un fournisseur de confiance."
 
 #: includes/Modules/McpConnect/ClientRegistry.php:157
 msgid "Too many connection attempts right now. Wait a minute and try again."
@@ -6195,6 +6195,9 @@ msgstr "%1$s souhaite se connecter à %2$s"
 #: includes/Modules/McpConnect/ConsentPage.php:182
 msgid "Verified: Claude"
 msgstr "Vérifié : Claude"
+
+msgid "Verified: ChatGPT"
+msgstr "Vérifié : ChatGPT"
 
 #. translators: %s: host name of the client's publisher (e.g. example.com).
 #: includes/Modules/McpConnect/ConsentPage.php:185
@@ -6539,8 +6542,8 @@ msgid "Trusted publishers only"
 msgstr "Fournisseurs de confiance uniquement"
 
 #: includes/Modules/McpConnect/settings-template.php:189
-msgid "Only applications published by Anthropic (claude.ai) can request a connection: Claude, Claude Code and Claude Desktop."
-msgstr "Seules les applications publiées par Anthropic (claude.ai) peuvent demander une connexion : Claude, Claude Code et Claude Desktop."
+msgid "Only applications published by Anthropic (claude.ai) or OpenAI (chatgpt.com) can request a connection: Claude, Claude Code, Claude Desktop and ChatGPT."
+msgstr "Seules les applications publiées par Anthropic (claude.ai) ou OpenAI (chatgpt.com) peuvent demander une connexion : Claude, Claude Code, Claude Desktop et ChatGPT."
 
 #: includes/Modules/McpConnect/settings-template.php:201
 msgid "Dynamic client registration"
@@ -6598,6 +6601,9 @@ msgstr "Dans Claude, ouvrez Paramètres > Connecteurs et choisissez Ajouter un c
 #: includes/Modules/McpConnect/settings-template.php:274
 msgid "Paste the URL above. Leave Client ID and Client Secret empty."
 msgstr "Collez l'URL ci-dessus. Laissez vides les champs Client ID et Client Secret."
+
+msgid "ChatGPT: add the same URL as a custom connector (developer mode), with OAuth authentication and no client ID."
+msgstr "ChatGPT : ajoutez la même URL comme connecteur personnalisé (mode développeur), avec l'authentification OAuth et sans Client ID."
 
 #: includes/Modules/McpConnect/settings-template.php:275
 msgid "Click Connect: Claude opens the sign-in page of this site."

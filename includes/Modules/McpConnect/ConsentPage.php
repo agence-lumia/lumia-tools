@@ -179,6 +179,8 @@ final class ConsentPage {
 						<?php
 						if ( 'claude.ai' === $publisher ) {
 							esc_html_e( 'Verified: Claude', 'lumia-tools' );
+						} elseif ( 'chatgpt.com' === $publisher ) {
+							esc_html_e( 'Verified: ChatGPT', 'lumia-tools' );
 						} else {
 							/* translators: %s: host name of the client's publisher (e.g. example.com). */
 							echo esc_html( sprintf( __( 'Verified publisher: %s', 'lumia-tools' ), $publisher ) );

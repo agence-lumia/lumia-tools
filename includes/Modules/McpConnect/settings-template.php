@@ -231,7 +231,7 @@ $mc_badges = [
 			<div class="lumia-option">
 				<div class="lumia-option__content">
 					<label for="lumia_mc_trusted_only" class="lumia-option__label"><?php esc_html_e( 'Trusted publishers only', 'lumia-tools' ); ?></label>
-					<p class="lumia-option__desc"><?php esc_html_e( 'Only applications published by Anthropic (claude.ai) can request a connection: Claude, Claude Code and Claude Desktop.', 'lumia-tools' ); ?></p>
+					<p class="lumia-option__desc"><?php esc_html_e( 'Only applications published by Anthropic (claude.ai) or OpenAI (chatgpt.com) can request a connection: Claude, Claude Code, Claude Desktop and ChatGPT.', 'lumia-tools' ); ?></p>
 				</div>
 				<div class="lumia-option__control">
 					<label class="lumia-toggle">
@@ -320,6 +320,7 @@ $mc_badges = [
 				<li><?php esc_html_e( 'Click Connect: Claude opens the sign-in page of this site.', 'lumia-tools' ); ?></li>
 				<li><?php esc_html_e( 'Sign in to WordPress if asked, check the request, then approve it.', 'lumia-tools' ); ?></li>
 			</ol>
+			<p class="lumia-form__help"><?php esc_html_e( 'ChatGPT: add the same URL as a custom connector (developer mode), with OAuth authentication and no client ID.', 'lumia-tools' ); ?></p>
 			<p class="lumia-form__help">
 				<?php
 				$mc_who = $mc_approvers[ $mc_approver ] ?? $mc_approver;
