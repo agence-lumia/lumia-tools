@@ -6163,8 +6163,8 @@ msgstr "Cette application n'est pas enregistrée sur ce site."
 #: includes/Modules/McpConnect/ConsentPage.php:303
 #: includes/Modules/McpConnect/ConsentPage.php:502
 #: includes/Modules/McpConnect/ConsentPage.php:509
-msgid "Connect to Claude"
-msgstr "Se connecter à Claude"
+msgid "Connect an AI assistant"
+msgstr "Connecter un assistant IA"
 
 #: includes/Modules/McpConnect/ConsentPage.php:106
 #: includes/Modules/McpConnect/ConsentPage.php:322
@@ -6173,19 +6173,19 @@ msgstr "MCP Connect est désactivé sur ce site."
 
 #: includes/Modules/McpConnect/ConsentPage.php:108
 #: includes/Modules/McpConnect/ConsentPage.php:338
-msgid "Your account is not allowed to connect Claude to this site."
-msgstr "Votre compte n'est pas autorisé à connecter Claude à ce site."
+msgid "Your account is not allowed to connect an AI assistant to this site."
+msgstr "Votre compte n'est pas autorisé à connecter un assistant IA à ce site."
 
 #: includes/Modules/McpConnect/ConsentPage.php:124
 #: includes/Modules/McpConnect/ConsentPage.php:332
 #: includes/Modules/McpConnect/ConsentPage.php:355
-msgid "This connection request has expired. Start again from Claude."
-msgstr "Cette demande de connexion a expiré. Recommencez depuis Claude."
+msgid "This connection request has expired. Start again from your AI assistant."
+msgstr "Cette demande de connexion a expiré. Recommencez depuis votre assistant IA."
 
 #: includes/Modules/McpConnect/ConsentPage.php:138
 #: includes/Modules/McpConnect/ConsentPage.php:366
-msgid "This connection request is not valid. Start again from Claude."
-msgstr "Cette demande de connexion n'est pas valide. Recommencez depuis Claude."
+msgid "This connection request is not valid. Start again from your AI assistant."
+msgstr "Cette demande de connexion n'est pas valide. Recommencez depuis votre assistant IA."
 
 #. translators: 1: client name (e.g. Claude), 2: site name.
 #: includes/Modules/McpConnect/ConsentPage.php:168
@@ -6214,8 +6214,8 @@ msgstr "Retour vers"
 
 #. translators: %s: loopback host name (e.g. localhost).
 #: includes/Modules/McpConnect/ConsentPage.php:207
-msgid "Claude will return to an application running on your computer (%s)."
-msgstr "Claude reviendra vers une application qui tourne sur votre ordinateur (%s)."
+msgid "%1$s will return to an application running on your computer (%2$s)."
+msgstr "%1$s reviendra vers une application qui tourne sur votre ordinateur (%2$s)."
 
 #: includes/Modules/McpConnect/ConsentPage.php:214
 #: includes/Modules/McpConnect/settings-template.php:131
@@ -6223,8 +6223,8 @@ msgid "Access"
 msgstr "Accès"
 
 #: includes/Modules/McpConnect/ConsentPage.php:218
-msgid "Use the tools this site exposes to Claude (MCP), and stay connected (refresh)."
-msgstr "Utiliser les outils que ce site expose à Claude (MCP) et rester connecté (renouvellement)."
+msgid "Use the tools this site exposes over MCP, and stay connected (refresh)."
+msgstr "Utiliser les outils que ce site expose via MCP et rester connecté (renouvellement)."
 
 #: includes/Modules/McpConnect/ConsentPage.php:223
 msgid "Site"
@@ -6243,13 +6243,13 @@ msgid "Shown in the list of connections and in the activity log."
 msgstr "Affiché dans la liste des connexions et dans le journal d'activité."
 
 #: includes/Modules/McpConnect/ConsentPage.php:241
-msgid "Claude will act as"
-msgstr "Claude agira en tant que"
+msgid "%s will act as"
+msgstr "%s agira en tant que"
 
 #. translators: %s: display name of the dedicated account.
 #: includes/Modules/McpConnect/ConsentPage.php:247
-msgid "The dedicated account %s has permissions your own account does not have, so Claude can only act as you."
-msgstr "Le compte dédié %s a des droits que votre propre compte n'a pas : Claude ne peut donc agir qu'en votre nom."
+msgid "The dedicated account %1$s has permissions your own account does not have, so %2$s can only act as you."
+msgstr "Le compte dédié %1$s a des droits que votre propre compte n'a pas : %2$s ne peut donc agir qu'en votre nom."
 
 #. translators: 1: display name of the dedicated account, 2: its login.
 #: includes/Modules/McpConnect/ConsentPage.php:257
@@ -6288,8 +6288,8 @@ msgid "Invalid request."
 msgstr "Requête invalide."
 
 #: includes/Modules/McpConnect/ConsentPage.php:349
-msgid "The dedicated account has permissions your own account does not have: choose to let Claude act as you."
-msgstr "Le compte dédié a des droits que votre propre compte n'a pas : choisissez de laisser Claude agir en votre nom."
+msgid "The dedicated account has permissions your own account does not have: choose to let the assistant act as you."
+msgstr "Le compte dédié a des droits que votre propre compte n'a pas : choisissez de laisser l'assistant agir en votre nom."
 
 #: includes/Modules/McpConnect/ConsentPage.php:393
 msgid "The Claude (MCP) account could not be created."
