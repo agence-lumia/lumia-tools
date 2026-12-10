@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lümia Tools 2.4.2-dev.2\n"
+"Project-Id-Version: Lümia Tools 2.4.3-dev.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lumia-tools\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-29T09:01:03+00:00\n"
+"POT-Creation-Date: 2026-12-10T14:29:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lumia-tools\n"
@@ -30,7 +30,7 @@ msgstr ""
 
 #. Description of the plugin
 #: lumia-tools.php
-#: includes/Core/Updater.php:196
+#: includes/Core/Updater.php:226
 msgid "A modular toolkit to optimize and improve your WordPress site."
 msgstr ""
 
@@ -220,7 +220,7 @@ msgstr ""
 #: includes/Modules/ImageOptimizer/BulkProcessor.php:317
 #: includes/Modules/ImageOptimizer/DeliveryProbe.php:697
 #: includes/Modules/ImageOptimizer/MediaLibrary.php:583
-#: includes/Modules/McpConnect/Module.php:397
+#: includes/Modules/McpConnect/Module.php:402
 #: includes/Modules/Media/Module.php:424
 #: includes/Modules/MenuCreator/Module.php:956
 #: includes/Modules/MenuCreator/Module.php:977
@@ -448,7 +448,7 @@ msgstr ""
 msgid "Studio Kyne Mini Tools is still active: Lümia Tools loads none of its modules until it is deactivated."
 msgstr ""
 
-#: includes/Core/Updater.php:213
+#: includes/Core/Updater.php:243
 msgid "No release notes available."
 msgstr ""
 
@@ -634,7 +634,7 @@ msgstr ""
 #: includes/Modules/ActivityLog/settings-template.php:107
 #: includes/Modules/Database/Module.php:120
 #: includes/Modules/Database/settings-template.php:29
-#: includes/Modules/McpConnect/Module.php:354
+#: includes/Modules/McpConnect/Module.php:359
 #: includes/Modules/McpConnect/settings-template.php:112
 #: includes/Modules/Media/Module.php:359
 #: includes/Modules/Smtp/Module.php:237
@@ -749,7 +749,7 @@ msgstr ""
 
 #: includes/Modules/ActivityLog/Module.php:460
 #: includes/Modules/McpConnect/settings-template.php:107
-#: includes/Modules/McpConnect/settings-template.php:355
+#: includes/Modules/McpConnect/settings-template.php:356
 #: includes/Modules/MenuCreator/settings-template.php:144
 #: includes/Modules/Smtp/Module.php:254
 #: includes/Modules/Smtp/settings-template.php:365
@@ -2387,7 +2387,7 @@ msgid "Last check"
 msgstr ""
 
 #: includes/Modules/ImageOptimizer/delivery-status.php:140
-#: includes/Modules/McpConnect/Module.php:362
+#: includes/Modules/McpConnect/Module.php:367
 #: includes/Modules/Motion/Controls.php:246
 msgid "Never"
 msgstr ""
@@ -2450,7 +2450,7 @@ msgstr ""
 
 #: includes/Modules/ImageOptimizer/MediaLibrary.php:133
 #: includes/Modules/ImageOptimizer/settings-template.php:274
-#: includes/Modules/McpConnect/Module.php:365
+#: includes/Modules/McpConnect/Module.php:370
 msgid "Pending"
 msgstr ""
 
@@ -2957,7 +2957,7 @@ msgstr ""
 
 #: includes/Modules/Login/settings-template.php:36
 #: includes/Modules/Login/settings-template.php:250
-#: includes/Modules/McpConnect/Abilities/Options.php:50
+#: includes/Modules/McpConnect/Abilities/Options.php:53
 msgid "Options"
 msgstr ""
 
@@ -3149,19 +3149,19 @@ msgstr ""
 msgid "Request a page of the site"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Options.php:54
+#: includes/Modules/McpConnect/Abilities/Options.php:57
 msgid "Read, write and delete WordPress options (plugin settings), except those that would cut the connection."
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Options.php:69
+#: includes/Modules/McpConnect/Abilities/Options.php:72
 msgid "Read an option"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Options.php:84
+#: includes/Modules/McpConnect/Abilities/Options.php:87
 msgid "Write an option"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Options.php:111
+#: includes/Modules/McpConnect/Abilities/Options.php:114
 msgid "Delete an option"
 msgstr ""
 
@@ -3221,53 +3221,53 @@ msgstr ""
 msgid "Delete redirections"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:23
+#: includes/Modules/McpConnect/Abilities/Snippets.php:29
 msgid "Snippets (FluentSnippets)"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:27
+#: includes/Modules/McpConnect/Abilities/Snippets.php:33
 msgid "List, read, create, update, publish and delete FluentSnippets snippets (PHP, CSS, JS, HTML)."
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:80
+#: includes/Modules/McpConnect/Abilities/Snippets.php:86
 msgid "List the snippets"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:94
+#: includes/Modules/McpConnect/Abilities/Snippets.php:100
 msgid "Read a snippet"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:104
+#: includes/Modules/McpConnect/Abilities/Snippets.php:110
 msgid "Create a snippet"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:114
+#: includes/Modules/McpConnect/Abilities/Snippets.php:120
 msgid "Update a snippet"
 msgstr ""
 
-#: includes/Modules/McpConnect/Abilities/Snippets.php:134
+#: includes/Modules/McpConnect/Abilities/Snippets.php:140
 msgid "Delete a snippet"
 msgstr ""
 
-#: includes/Modules/McpConnect/Agent.php:161
+#: includes/Modules/McpConnect/Agent.php:162
 msgctxt "MCP Connect permission preset"
 msgid "Administrator"
 msgstr ""
 
-#: includes/Modules/McpConnect/Agent.php:165
+#: includes/Modules/McpConnect/Agent.php:166
 msgctxt "MCP Connect permission preset"
 msgid "Editor"
 msgstr ""
 
-#: includes/Modules/McpConnect/Agent.php:673
+#: includes/Modules/McpConnect/Agent.php:689
 msgid "This account is used by Claude through MCP Connect and cannot sign in."
 msgstr ""
 
-#: includes/Modules/McpConnect/Agent.php:685
+#: includes/Modules/McpConnect/Agent.php:701
 msgid "This account is used by Claude through MCP Connect and cannot use application passwords."
 msgstr ""
 
-#: includes/Modules/McpConnect/Agent.php:706
+#: includes/Modules/McpConnect/Agent.php:722
 msgid "This account is used by Claude through MCP Connect and has no access to the dashboard."
 msgstr ""
 
@@ -3314,14 +3314,14 @@ msgid "The authorization request could not be stored."
 msgstr ""
 
 #: includes/Modules/McpConnect/AuthorizationServer.php:294
-#: includes/Modules/McpConnect/ConsentPage.php:362
-#: includes/Modules/McpConnect/ConsentPage.php:367
+#: includes/Modules/McpConnect/ConsentPage.php:369
+#: includes/Modules/McpConnect/ConsentPage.php:374
 msgid "Connection refused"
 msgstr ""
 
 #: includes/Modules/McpConnect/AuthorizationServer.php:315
 #: includes/Modules/McpConnect/AuthorizationServer.php:598
-#: includes/Modules/McpConnect/ClientRegistry.php:298
+#: includes/Modules/McpConnect/ClientRegistry.php:299
 msgid "Too many attempts. Try again later."
 msgstr ""
 
@@ -3384,92 +3384,92 @@ msgstr ""
 #. translators: %s: host name of the application that asked for the connection.
 #: includes/Modules/McpConnect/ClientRegistry.php:129
 #, php-format
-msgid "This site only accepts connections from Claude. The application asking to connect is published by %s, which is not a trusted publisher."
+msgid "This site only accepts connections from Claude and ChatGPT. The application asking to connect is published by %s, which is not a trusted publisher."
 msgstr ""
 
 #: includes/Modules/McpConnect/ClientRegistry.php:157
 msgid "Too many connection attempts right now. Wait a minute and try again."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:308
+#: includes/Modules/McpConnect/ClientRegistry.php:309
 msgid "Too many client registrations from this address. Try again later."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:317
+#: includes/Modules/McpConnect/ClientRegistry.php:318
 msgid "redirect_uris must be a non-empty list of HTTPS URLs or loopback HTTP URLs."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:323
+#: includes/Modules/McpConnect/ClientRegistry.php:324
 msgid "Only public clients are supported: token_endpoint_auth_method must be \"none\"."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:327
+#: includes/Modules/McpConnect/ClientRegistry.php:328
 msgid "Only the authorization_code and refresh_token grant types are supported."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:331
+#: includes/Modules/McpConnect/ClientRegistry.php:332
 msgid "Only the code response type is supported."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:362
+#: includes/Modules/McpConnect/ClientRegistry.php:363
 msgid "The client could not be registered."
 msgstr ""
 
 #. translators: %s: host name of the application that asked for the connection.
-#: includes/Modules/McpConnect/ClientRegistry.php:441
+#: includes/Modules/McpConnect/ClientRegistry.php:442
 #, php-format
 msgid "The description of the application published by %s could not be retrieved."
 msgstr ""
 
 #. translators: %s: host name of the application that asked for the connection.
-#: includes/Modules/McpConnect/ClientRegistry.php:460
+#: includes/Modules/McpConnect/ClientRegistry.php:461
 #, php-format
 msgid "The application address %s does not resolve to a public server."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:544
+#: includes/Modules/McpConnect/ClientRegistry.php:545
 msgid "The application description does not match its client ID."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:553
+#: includes/Modules/McpConnect/ClientRegistry.php:554
 msgid "The application description has no valid redirect URI."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:561
+#: includes/Modules/McpConnect/ClientRegistry.php:562
 msgid "The application requires a client authentication method this site does not support. Only public clients can connect."
 msgstr ""
 
-#: includes/Modules/McpConnect/ClientRegistry.php:881
+#: includes/Modules/McpConnect/ClientRegistry.php:903
 msgid "This application is not registered on this site."
 msgstr ""
 
 #: includes/Modules/McpConnect/ConsentPage.php:50
 #: includes/Modules/McpConnect/ConsentPage.php:70
-#: includes/Modules/McpConnect/ConsentPage.php:304
-#: includes/Modules/McpConnect/ConsentPage.php:503
+#: includes/Modules/McpConnect/ConsentPage.php:311
 #: includes/Modules/McpConnect/ConsentPage.php:510
-msgid "Connect to Claude"
+#: includes/Modules/McpConnect/ConsentPage.php:517
+msgid "Connect an AI assistant"
 msgstr ""
 
 #: includes/Modules/McpConnect/ConsentPage.php:106
-#: includes/Modules/McpConnect/ConsentPage.php:323
+#: includes/Modules/McpConnect/ConsentPage.php:330
 msgid "MCP Connect is disabled on this site."
 msgstr ""
 
 #: includes/Modules/McpConnect/ConsentPage.php:108
-#: includes/Modules/McpConnect/ConsentPage.php:339
-msgid "Your account is not allowed to connect Claude to this site."
+#: includes/Modules/McpConnect/ConsentPage.php:346
+msgid "Your account is not allowed to connect an AI assistant to this site."
 msgstr ""
 
 #: includes/Modules/McpConnect/ConsentPage.php:124
-#: includes/Modules/McpConnect/ConsentPage.php:333
-#: includes/Modules/McpConnect/ConsentPage.php:356
-msgid "This connection request has expired. Start again from Claude."
+#: includes/Modules/McpConnect/ConsentPage.php:340
+#: includes/Modules/McpConnect/ConsentPage.php:363
+msgid "This connection request has expired. Start again from your AI assistant."
 msgstr ""
 
 #: includes/Modules/McpConnect/ConsentPage.php:138
-#: includes/Modules/McpConnect/ConsentPage.php:367
-msgid "This connection request is not valid. Start again from Claude."
+#: includes/Modules/McpConnect/ConsentPage.php:374
+msgid "This connection request is not valid. Start again from your AI assistant."
 msgstr ""
 
 #. translators: 1: client name (e.g. Claude), 2: site name.
@@ -3482,233 +3482,239 @@ msgstr ""
 msgid "Verified: Claude"
 msgstr ""
 
+#: includes/Modules/McpConnect/ConsentPage.php:183
+msgid "Verified: ChatGPT"
+msgstr ""
+
 #. translators: %s: host name of the client's publisher (e.g. example.com).
-#: includes/Modules/McpConnect/ConsentPage.php:184
+#: includes/Modules/McpConnect/ConsentPage.php:186
 #, php-format
 msgid "Verified publisher: %s"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:192
+#: includes/Modules/McpConnect/ConsentPage.php:194
 msgid "Unverified client: only connect if you started this from a tool you trust."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:199
+#: includes/Modules/McpConnect/ConsentPage.php:201
 msgid "Returns to"
 msgstr ""
 
-#. translators: %s: loopback host name (e.g. localhost).
-#: includes/Modules/McpConnect/ConsentPage.php:206
+#. translators: 1: client name (e.g. Claude Code), 2: loopback host name (e.g. localhost).
+#: includes/Modules/McpConnect/ConsentPage.php:208
 #, php-format
-msgid "Claude will return to an application running on your computer (%s)."
+msgid "%1$s will return to an application running on your computer (%2$s)."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:213
+#: includes/Modules/McpConnect/ConsentPage.php:215
 #: includes/Modules/McpConnect/settings-template.php:134
 msgid "Access"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:217
-msgid "Use the tools this site exposes to Claude (MCP), and stay connected (refresh)."
+#: includes/Modules/McpConnect/ConsentPage.php:219
+msgid "Use the tools this site exposes over MCP, and stay connected (refresh)."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:222
+#: includes/Modules/McpConnect/ConsentPage.php:224
 msgid "Site"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:234
+#: includes/Modules/McpConnect/ConsentPage.php:236
 msgid "Connection name"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:235
+#: includes/Modules/McpConnect/ConsentPage.php:237
 msgid "e.g. Claire, MacBook"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:236
+#: includes/Modules/McpConnect/ConsentPage.php:238
 msgid "Shown in the list of connections and in the activity log."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:240
-msgid "Claude will act as"
+#. translators: %s: client name (e.g. ChatGPT).
+#: includes/Modules/McpConnect/ConsentPage.php:245
+#, php-format
+msgid "%s will act as"
 msgstr ""
 
-#. translators: %s: display name of the dedicated account.
-#: includes/Modules/McpConnect/ConsentPage.php:246
+#. translators: 1: display name of the dedicated account, 2: client name (e.g. ChatGPT).
+#: includes/Modules/McpConnect/ConsentPage.php:253
 #, php-format
-msgid "The dedicated account %s has permissions your own account does not have, so Claude can only act as you."
+msgid "The dedicated account %1$s has permissions your own account does not have, so %2$s can only act as you."
 msgstr ""
 
 #. translators: 1: display name of the dedicated account, 2: its login.
-#: includes/Modules/McpConnect/ConsentPage.php:256
+#: includes/Modules/McpConnect/ConsentPage.php:263
 #: includes/Modules/McpConnect/SiteHealth.php:285
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:262
+#: includes/Modules/McpConnect/ConsentPage.php:269
 msgid "Dedicated account with every right of an administrator: whoever holds this connection controls the whole site."
 msgstr ""
 
 #. translators: %s: name of the permission preset (Editor or Administrator).
-#: includes/Modules/McpConnect/ConsentPage.php:265
+#: includes/Modules/McpConnect/ConsentPage.php:272
 #, php-format
 msgid "Dedicated account, permissions: %s. Recommended."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:267
+#: includes/Modules/McpConnect/ConsentPage.php:274
 msgid "Dedicated account with limited permissions. Recommended."
 msgstr ""
 
 #. translators: %s: display name of the current user.
-#: includes/Modules/McpConnect/ConsentPage.php:281
+#: includes/Modules/McpConnect/ConsentPage.php:288
 #, php-format
 msgid "You (%s)"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:284
+#: includes/Modules/McpConnect/ConsentPage.php:291
 msgid "Changes will be made in your name, with all your permissions. Use only for one-off administration tasks."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:290
+#: includes/Modules/McpConnect/ConsentPage.php:297
 msgid "Deny"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:291
+#: includes/Modules/McpConnect/ConsentPage.php:298
 msgid "Approve"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:328
+#: includes/Modules/McpConnect/ConsentPage.php:335
 msgid "Invalid request."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:350
-msgid "The dedicated account has permissions your own account does not have: choose to let Claude act as you."
+#: includes/Modules/McpConnect/ConsentPage.php:357
+msgid "The dedicated account has permissions your own account does not have: choose to let the assistant act as you."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:394
+#: includes/Modules/McpConnect/ConsentPage.php:401
 msgid "The Claude (MCP) account could not be created."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:400
+#: includes/Modules/McpConnect/ConsentPage.php:407
 msgid "The connection could not be saved."
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:511
+#: includes/Modules/McpConnect/ConsentPage.php:518
 msgid "Returning to the application on your computer…"
 msgstr ""
 
-#: includes/Modules/McpConnect/ConsentPage.php:514
+#: includes/Modules/McpConnect/ConsentPage.php:521
 msgid "Return to the application"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:355
+#: includes/Modules/McpConnect/Module.php:360
 msgid "Could not load the connections."
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:356
+#: includes/Modules/McpConnect/Module.php:361
 #: includes/Modules/McpConnect/settings-template.php:119
 msgid "No connection yet. Add this site in Claude: see Help."
 msgstr ""
 
 #. translators: %s: number of connections.
-#: includes/Modules/McpConnect/Module.php:358
+#: includes/Modules/McpConnect/Module.php:363
 #, php-format
 msgid "%s connection(s)"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:359
+#: includes/Modules/McpConnect/Module.php:364
 msgid "Verified"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:360
+#: includes/Modules/McpConnect/Module.php:365
 msgid "Unverified"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:361
+#: includes/Modules/McpConnect/Module.php:366
 msgid "Acts as the approver"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:363
+#: includes/Modules/McpConnect/Module.php:368
 msgid "(no label)"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:364
+#: includes/Modules/McpConnect/Module.php:369
 msgctxt "MCP connection status"
 msgid "Active"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:366
+#: includes/Modules/McpConnect/Module.php:371
 msgid "Revoked"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:367
+#: includes/Modules/McpConnect/Module.php:372
 msgid "Revoke"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:368
+#: includes/Modules/McpConnect/Module.php:373
 msgid "Revoke this connection?"
 msgstr ""
 
 #. translators: %s: connection label or client name.
-#: includes/Modules/McpConnect/Module.php:370
+#: includes/Modules/McpConnect/Module.php:375
 #, php-format
 msgid "\"%s\" will lose access to this site immediately. Claude will ask to connect again."
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:371
+#: includes/Modules/McpConnect/Module.php:376
 msgid "Revoke every connection?"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:372
+#: includes/Modules/McpConnect/Module.php:377
 msgid "Every Claude connection to this site loses access immediately. Each one will have to be approved again."
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:373
+#: includes/Modules/McpConnect/Module.php:378
 #: includes/Modules/McpConnect/settings-template.php:92
 msgid "Revoke all"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:374
+#: includes/Modules/McpConnect/Module.php:379
 msgid "Copied to the clipboard."
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:375
+#: includes/Modules/McpConnect/Module.php:380
 msgid "Could not copy: select the text and copy it by hand."
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:376
+#: includes/Modules/McpConnect/Module.php:381
 msgid "by an administrator"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:377
+#: includes/Modules/McpConnect/Module.php:382
 msgid "all connections revoked"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:378
+#: includes/Modules/McpConnect/Module.php:383
 msgid "token reuse detected"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:379
+#: includes/Modules/McpConnect/Module.php:384
 msgid "user deleted"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:380
+#: includes/Modules/McpConnect/Module.php:385
 msgid "revoked by the client"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:381
+#: includes/Modules/McpConnect/Module.php:386
 msgid "expired"
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:426
+#: includes/Modules/McpConnect/Module.php:431
 msgid "This connection does not exist or is already revoked."
 msgstr ""
 
-#: includes/Modules/McpConnect/Module.php:429
+#: includes/Modules/McpConnect/Module.php:434
 msgid "Connection revoked."
 msgstr ""
 
 #. translators: %s: number of connections revoked.
-#: includes/Modules/McpConnect/Module.php:441
+#: includes/Modules/McpConnect/Module.php:446
 #, php-format
 msgid "%s connection revoked."
 msgid_plural "%s connections revoked."
@@ -3870,7 +3876,7 @@ msgid "Trusted publishers only"
 msgstr ""
 
 #: includes/Modules/McpConnect/settings-template.php:234
-msgid "Only applications published by Anthropic (claude.ai) can request a connection: Claude, Claude Code and Claude Desktop."
+msgid "Only applications published by Anthropic (claude.ai) or OpenAI (chatgpt.com) can request a connection: Claude, Claude Code, Claude Desktop and ChatGPT."
 msgstr ""
 
 #: includes/Modules/McpConnect/settings-template.php:246
@@ -3918,7 +3924,7 @@ msgid "MCP server URL"
 msgstr ""
 
 #: includes/Modules/McpConnect/settings-template.php:313
-#: includes/Modules/McpConnect/settings-template.php:345
+#: includes/Modules/McpConnect/settings-template.php:346
 msgid "Copy"
 msgstr ""
 
@@ -3938,25 +3944,29 @@ msgstr ""
 msgid "Sign in to WordPress if asked, check the request, then approve it."
 msgstr ""
 
+#: includes/Modules/McpConnect/settings-template.php:323
+msgid "ChatGPT: add the same URL as a custom connector (developer mode), with OAuth authentication and no client ID."
+msgstr ""
+
 #. translators: %s: users allowed to approve, e.g. "Administrators (manage_options)".
-#: includes/Modules/McpConnect/settings-template.php:327
+#: includes/Modules/McpConnect/settings-template.php:328
 #, php-format
 msgid "Only these users can approve a connection: %s."
 msgstr ""
 
-#: includes/Modules/McpConnect/settings-template.php:337
+#: includes/Modules/McpConnect/settings-template.php:338
 msgid "Claude Code"
 msgstr ""
 
-#: includes/Modules/McpConnect/settings-template.php:338
+#: includes/Modules/McpConnect/settings-template.php:339
 msgid "Run this command, then /mcp in Claude Code to sign in."
 msgstr ""
 
-#: includes/Modules/McpConnect/settings-template.php:357
+#: includes/Modules/McpConnect/settings-template.php:358
 msgid "What this site needs for Claude to connect."
 msgstr ""
 
-#: includes/Modules/McpConnect/settings-template.php:358
+#: includes/Modules/McpConnect/settings-template.php:359
 msgid "Site Health also checks the discovery documents and the Authorization header."
 msgstr ""
 

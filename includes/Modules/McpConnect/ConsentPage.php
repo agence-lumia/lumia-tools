@@ -47,7 +47,7 @@ final class ConsentPage {
 		// PHP 8.1+ in plugin_basename(). The page has no menu entry either way.
 		$hook = add_submenu_page(
 			'',
-			__( 'Connect to Claude', 'lumia-tools' ),
+			__( 'Connect an AI assistant', 'lumia-tools' ),
 			'',
 			'read',
 			self::SLUG,
@@ -67,7 +67,7 @@ final class ConsentPage {
 		// A hidden page has no menu entry for get_admin_page_title() to read the
 		// title from: admin-header.php would then pass null to strip_tags().
 		global $title;
-		$title = __( 'Connect to Claude', 'lumia-tools' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- title of a hidden admin page, read by admin-header.php.
+		$title = __( 'Connect an AI assistant', 'lumia-tools' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- title of a hidden admin page, read by admin-header.php.
 
 		// Never framed (clickjacking of the Approve button), never cached, and no
 		// Referer carrying the request id to the client's logo host. These
@@ -105,7 +105,7 @@ final class ConsentPage {
 		if ( ! Discovery::enabled() ) {
 			self::render_message( __( 'MCP Connect is disabled on this site.', 'lumia-tools' ) );
 		} elseif ( ! current_user_can( Module::approver_capability() ) ) {
-			self::render_message( __( 'Your account is not allowed to connect Claude to this site.', 'lumia-tools' ) );
+			self::render_message( __( 'Your account is not allowed to connect an AI assistant to this site.', 'lumia-tools' ) );
 		} else {
 			self::render_request();
 		}
@@ -121,7 +121,7 @@ final class ConsentPage {
 		$row     = '' === $request ? null : self::find_request( $request );
 
 		if ( null === $row ) {
-			self::render_message( __( 'This connection request has expired. Start again from Claude.', 'lumia-tools' ) );
+			self::render_message( __( 'This connection request has expired. Start again from your AI assistant.', 'lumia-tools' ) );
 			return;
 		}
 
@@ -135,7 +135,7 @@ final class ConsentPage {
 
 		$redirect_uri = self::str( $data, 'redirect_uri' );
 		if ( ! ClientRegistry::redirect_uri_allowed( $client, $redirect_uri ) ) {
-			self::render_message( __( 'This connection request is not valid. Start again from Claude.', 'lumia-tools' ) );
+			self::render_message( __( 'This connection request is not valid. Start again from your AI assistant.', 'lumia-tools' ) );
 			return;
 		}
 
@@ -179,6 +179,8 @@ final class ConsentPage {
 						<?php
 						if ( 'claude.ai' === $publisher ) {
 							esc_html_e( 'Verified: Claude', 'lumia-tools' );
+						} elseif ( 'chatgpt.com' === $publisher ) {
+							esc_html_e( 'Verified: ChatGPT', 'lumia-tools' );
 						} else {
 							/* translators: %s: host name of the client's publisher (e.g. example.com). */
 							echo esc_html( sprintf( __( 'Verified publisher: %s', 'lumia-tools' ), $publisher ) );
@@ -202,8 +204,8 @@ final class ConsentPage {
 							<?php if ( self::is_loopback_uri( $redirect_uri ) ) : ?>
 								<p class="lumia-form__help">
 									<?php
-									/* translators: %s: loopback host name (e.g. localhost). */
-									echo esc_html( sprintf( __( 'Claude will return to an application running on your computer (%s).', 'lumia-tools' ), $redirect_host ) );
+									/* translators: 1: client name (e.g. Claude Code), 2: loopback host name (e.g. localhost). */
+									echo esc_html( sprintf( __( '%1$s will return to an application running on your computer (%2$s).', 'lumia-tools' ), $client_name, $redirect_host ) );
 									?>
 								</p>
 							<?php endif; ?>
@@ -214,7 +216,7 @@ final class ConsentPage {
 						<td>
 							<?php
 							// Every connection gets a refresh token (see AuthorizationServer::normalize_scope()).
-							esc_html_e( 'Use the tools this site exposes to Claude (MCP), and stay connected (refresh).', 'lumia-tools' );
+							esc_html_e( 'Use the tools this site exposes over MCP, and stay connected (refresh).', 'lumia-tools' );
 							?>
 						</td>
 					</tr>
@@ -237,13 +239,18 @@ final class ConsentPage {
 				</div>
 
 				<fieldset class="lumia-form__group lumia-mcp-consent__choices">
-					<legend class="lumia-form__label"><?php esc_html_e( 'Claude will act as', 'lumia-tools' ); ?></legend>
+					<legend class="lumia-form__label">
+						<?php
+						/* translators: %s: client name (e.g. ChatGPT). */
+						echo esc_html( sprintf( __( '%s will act as', 'lumia-tools' ), $client_name ) );
+						?>
+					</legend>
 
 					<?php if ( ! $can_delegate ) : ?>
 						<p class="lumia-form__help">
 							<?php
-							/* translators: %s: display name of the dedicated account. */
-							echo esc_html( sprintf( __( 'The dedicated account %s has permissions your own account does not have, so Claude can only act as you.', 'lumia-tools' ), $agent_name ) );
+							/* translators: 1: display name of the dedicated account, 2: client name (e.g. ChatGPT). */
+							echo esc_html( sprintf( __( 'The dedicated account %1$s has permissions your own account does not have, so %2$s can only act as you.', 'lumia-tools' ), $agent_name, $client_name ) );
 							?>
 						</p>
 					<?php else : ?>
@@ -301,7 +308,7 @@ final class ConsentPage {
 	private static function render_message( string $message ): void {
 		?>
 		<div class="lumia-card__header">
-			<h1 class="lumia-card__title"><?php esc_html_e( 'Connect to Claude', 'lumia-tools' ); ?></h1>
+			<h1 class="lumia-card__title"><?php esc_html_e( 'Connect an AI assistant', 'lumia-tools' ); ?></h1>
 		</div>
 		<div class="lumia-card__body">
 			<div class="lumia-notice lumia-notice--warning"><?php echo esc_html( $message ); ?></div>
@@ -330,13 +337,13 @@ final class ConsentPage {
 
 		$request = self::request_param( 'POST' );
 		if ( '' === $request ) {
-			wp_die( esc_html__( 'This connection request has expired. Start again from Claude.', 'lumia-tools' ), '', [ 'response' => 400 ] );
+			wp_die( esc_html__( 'This connection request has expired. Start again from your AI assistant.', 'lumia-tools' ), '', [ 'response' => 400 ] );
 		}
 
 		check_admin_referer( self::nonce_action( $request ), self::NONCE_FIELD );
 
 		if ( ! current_user_can( Module::approver_capability() ) ) {
-			wp_die( esc_html__( 'Your account is not allowed to connect Claude to this site.', 'lumia-tools' ), '', [ 'response' => 403 ] );
+			wp_die( esc_html__( 'Your account is not allowed to connect an AI assistant to this site.', 'lumia-tools' ), '', [ 'response' => 403 ] );
 		}
 
 		$decision = isset( $_POST['decision'] ) ? sanitize_key( wp_unslash( $_POST['decision'] ) ) : '';
@@ -347,13 +354,13 @@ final class ConsentPage {
 		// its capabilities; a forged POST is refused before the request is
 		// consumed, so the approver can still choose again.
 		if ( 'approve' === $decision && ! $as_me && ! Agent::can_delegate( wp_get_current_user() ) ) {
-			wp_die( esc_html__( 'The dedicated account has permissions your own account does not have: choose to let Claude act as you.', 'lumia-tools' ), '', [ 'response' => 403 ] );
+			wp_die( esc_html__( 'The dedicated account has permissions your own account does not have: choose to let the assistant act as you.', 'lumia-tools' ), '', [ 'response' => 403 ] );
 		}
 
 		// Single use: whoever consumes the row first wins, the other submit stops here.
 		$row = self::find_request( $request );
 		if ( null === $row || ! Tokens::consume( (int) $row['id'] ) ) {
-			wp_die( esc_html__( 'This connection request has expired. Start again from Claude.', 'lumia-tools' ), '', [ 'response' => 400 ] );
+			wp_die( esc_html__( 'This connection request has expired. Start again from your AI assistant.', 'lumia-tools' ), '', [ 'response' => 400 ] );
 		}
 
 		$data   = self::row_data( $row );
@@ -364,7 +371,7 @@ final class ConsentPage {
 
 		$redirect_uri = self::str( $data, 'redirect_uri' );
 		if ( ! ClientRegistry::redirect_uri_allowed( $client, $redirect_uri ) ) {
-			wp_die( esc_html__( 'This connection request is not valid. Start again from Claude.', 'lumia-tools' ), esc_html__( 'Connection refused', 'lumia-tools' ), [ 'response' => 400 ] );
+			wp_die( esc_html__( 'This connection request is not valid. Start again from your AI assistant.', 'lumia-tools' ), esc_html__( 'Connection refused', 'lumia-tools' ), [ 'response' => 400 ] );
 		}
 
 		$state = self::str( $data, 'state' );
@@ -500,14 +507,14 @@ final class ConsentPage {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<meta http-equiv="refresh" content="0;url=<?php echo $href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by esc_url() above. ?>">
-	<title><?php esc_html_e( 'Connect to Claude', 'lumia-tools' ); ?></title>
+	<title><?php esc_html_e( 'Connect an AI assistant', 'lumia-tools' ); ?></title>
 		<?php wp_print_styles( [ 'lumia-tokens-css', 'lumia-reset-css', 'lumia-components-css', 'lumia-buttons-css', 'lumia-mcp-consent-css' ] ); ?>
 </head>
 <body>
 	<div class="lumia-admin-wrap lumia-mcp-consent">
 		<div class="lumia-card lumia-mcp-consent__panel">
 			<div class="lumia-card__header">
-				<h1 class="lumia-card__title"><?php esc_html_e( 'Connect to Claude', 'lumia-tools' ); ?></h1>
+				<h1 class="lumia-card__title"><?php esc_html_e( 'Connect an AI assistant', 'lumia-tools' ); ?></h1>
 				<p class="lumia-card__desc"><?php esc_html_e( 'Returning to the application on your computer…', 'lumia-tools' ); ?></p>
 			</div>
 			<div class="lumia-card__body">

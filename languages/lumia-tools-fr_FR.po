@@ -6101,8 +6101,8 @@ msgstr "L'application ne s'est pas identifiée avec un identifiant client valide
 
 #. translators: %s: host name of the application that asked for the connection.
 #: includes/Modules/McpConnect/ClientRegistry.php:129
-msgid "This site only accepts connections from Claude. The application asking to connect is published by %s, which is not a trusted publisher."
-msgstr "Ce site n'accepte que les connexions de Claude. L'application qui demande à se connecter est publiée par %s, qui n'est pas un fournisseur de confiance."
+msgid "This site only accepts connections from Claude and ChatGPT. The application asking to connect is published by %s, which is not a trusted publisher."
+msgstr "Ce site n'accepte que les connexions de Claude et de ChatGPT. L'application qui demande à se connecter est publiée par %s, qui n'est pas un fournisseur de confiance."
 
 #: includes/Modules/McpConnect/ClientRegistry.php:157
 msgid "Too many connection attempts right now. Wait a minute and try again."
@@ -6163,8 +6163,8 @@ msgstr "Cette application n'est pas enregistrée sur ce site."
 #: includes/Modules/McpConnect/ConsentPage.php:303
 #: includes/Modules/McpConnect/ConsentPage.php:502
 #: includes/Modules/McpConnect/ConsentPage.php:509
-msgid "Connect to Claude"
-msgstr "Se connecter à Claude"
+msgid "Connect an AI assistant"
+msgstr "Connecter un assistant IA"
 
 #: includes/Modules/McpConnect/ConsentPage.php:106
 #: includes/Modules/McpConnect/ConsentPage.php:322
@@ -6173,19 +6173,19 @@ msgstr "MCP Connect est désactivé sur ce site."
 
 #: includes/Modules/McpConnect/ConsentPage.php:108
 #: includes/Modules/McpConnect/ConsentPage.php:338
-msgid "Your account is not allowed to connect Claude to this site."
-msgstr "Votre compte n'est pas autorisé à connecter Claude à ce site."
+msgid "Your account is not allowed to connect an AI assistant to this site."
+msgstr "Votre compte n'est pas autorisé à connecter un assistant IA à ce site."
 
 #: includes/Modules/McpConnect/ConsentPage.php:124
 #: includes/Modules/McpConnect/ConsentPage.php:332
 #: includes/Modules/McpConnect/ConsentPage.php:355
-msgid "This connection request has expired. Start again from Claude."
-msgstr "Cette demande de connexion a expiré. Recommencez depuis Claude."
+msgid "This connection request has expired. Start again from your AI assistant."
+msgstr "Cette demande de connexion a expiré. Recommencez depuis votre assistant IA."
 
 #: includes/Modules/McpConnect/ConsentPage.php:138
 #: includes/Modules/McpConnect/ConsentPage.php:366
-msgid "This connection request is not valid. Start again from Claude."
-msgstr "Cette demande de connexion n'est pas valide. Recommencez depuis Claude."
+msgid "This connection request is not valid. Start again from your AI assistant."
+msgstr "Cette demande de connexion n'est pas valide. Recommencez depuis votre assistant IA."
 
 #. translators: 1: client name (e.g. Claude), 2: site name.
 #: includes/Modules/McpConnect/ConsentPage.php:168
@@ -6195,6 +6195,9 @@ msgstr "%1$s souhaite se connecter à %2$s"
 #: includes/Modules/McpConnect/ConsentPage.php:182
 msgid "Verified: Claude"
 msgstr "Vérifié : Claude"
+
+msgid "Verified: ChatGPT"
+msgstr "Vérifié : ChatGPT"
 
 #. translators: %s: host name of the client's publisher (e.g. example.com).
 #: includes/Modules/McpConnect/ConsentPage.php:185
@@ -6211,8 +6214,8 @@ msgstr "Retour vers"
 
 #. translators: %s: loopback host name (e.g. localhost).
 #: includes/Modules/McpConnect/ConsentPage.php:207
-msgid "Claude will return to an application running on your computer (%s)."
-msgstr "Claude reviendra vers une application qui tourne sur votre ordinateur (%s)."
+msgid "%1$s will return to an application running on your computer (%2$s)."
+msgstr "%1$s reviendra vers une application qui tourne sur votre ordinateur (%2$s)."
 
 #: includes/Modules/McpConnect/ConsentPage.php:214
 #: includes/Modules/McpConnect/settings-template.php:131
@@ -6220,8 +6223,8 @@ msgid "Access"
 msgstr "Accès"
 
 #: includes/Modules/McpConnect/ConsentPage.php:218
-msgid "Use the tools this site exposes to Claude (MCP), and stay connected (refresh)."
-msgstr "Utiliser les outils que ce site expose à Claude (MCP) et rester connecté (renouvellement)."
+msgid "Use the tools this site exposes over MCP, and stay connected (refresh)."
+msgstr "Utiliser les outils que ce site expose via MCP et rester connecté (renouvellement)."
 
 #: includes/Modules/McpConnect/ConsentPage.php:223
 msgid "Site"
@@ -6240,13 +6243,13 @@ msgid "Shown in the list of connections and in the activity log."
 msgstr "Affiché dans la liste des connexions et dans le journal d'activité."
 
 #: includes/Modules/McpConnect/ConsentPage.php:241
-msgid "Claude will act as"
-msgstr "Claude agira en tant que"
+msgid "%s will act as"
+msgstr "%s agira en tant que"
 
 #. translators: %s: display name of the dedicated account.
 #: includes/Modules/McpConnect/ConsentPage.php:247
-msgid "The dedicated account %s has permissions your own account does not have, so Claude can only act as you."
-msgstr "Le compte dédié %s a des droits que votre propre compte n'a pas : Claude ne peut donc agir qu'en votre nom."
+msgid "The dedicated account %1$s has permissions your own account does not have, so %2$s can only act as you."
+msgstr "Le compte dédié %1$s a des droits que votre propre compte n'a pas : %2$s ne peut donc agir qu'en votre nom."
 
 #. translators: 1: display name of the dedicated account, 2: its login.
 #: includes/Modules/McpConnect/ConsentPage.php:257
@@ -6285,8 +6288,8 @@ msgid "Invalid request."
 msgstr "Requête invalide."
 
 #: includes/Modules/McpConnect/ConsentPage.php:349
-msgid "The dedicated account has permissions your own account does not have: choose to let Claude act as you."
-msgstr "Le compte dédié a des droits que votre propre compte n'a pas : choisissez de laisser Claude agir en votre nom."
+msgid "The dedicated account has permissions your own account does not have: choose to let the assistant act as you."
+msgstr "Le compte dédié a des droits que votre propre compte n'a pas : choisissez de laisser l'assistant agir en votre nom."
 
 #: includes/Modules/McpConnect/ConsentPage.php:393
 msgid "The Claude (MCP) account could not be created."
@@ -6539,8 +6542,8 @@ msgid "Trusted publishers only"
 msgstr "Fournisseurs de confiance uniquement"
 
 #: includes/Modules/McpConnect/settings-template.php:189
-msgid "Only applications published by Anthropic (claude.ai) can request a connection: Claude, Claude Code and Claude Desktop."
-msgstr "Seules les applications publiées par Anthropic (claude.ai) peuvent demander une connexion : Claude, Claude Code et Claude Desktop."
+msgid "Only applications published by Anthropic (claude.ai) or OpenAI (chatgpt.com) can request a connection: Claude, Claude Code, Claude Desktop and ChatGPT."
+msgstr "Seules les applications publiées par Anthropic (claude.ai) ou OpenAI (chatgpt.com) peuvent demander une connexion : Claude, Claude Code, Claude Desktop et ChatGPT."
 
 #: includes/Modules/McpConnect/settings-template.php:201
 msgid "Dynamic client registration"
@@ -6598,6 +6601,9 @@ msgstr "Dans Claude, ouvrez Paramètres > Connecteurs et choisissez Ajouter un c
 #: includes/Modules/McpConnect/settings-template.php:274
 msgid "Paste the URL above. Leave Client ID and Client Secret empty."
 msgstr "Collez l'URL ci-dessus. Laissez vides les champs Client ID et Client Secret."
+
+msgid "ChatGPT: add the same URL as a custom connector (developer mode), with OAuth authentication and no client ID."
+msgstr "ChatGPT : ajoutez la même URL comme connecteur personnalisé (mode développeur), avec l'authentification OAuth et sans Client ID."
 
 #: includes/Modules/McpConnect/settings-template.php:275
 msgid "Click Connect: Claude opens the sign-in page of this site."
