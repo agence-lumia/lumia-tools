@@ -126,7 +126,7 @@ final class ClientRegistry {
 				'untrusted_client',
 				sprintf(
 					/* translators: %s: host name of the application that asked for the connection. */
-					__( 'This site only accepts connections from Claude. The application asking to connect is published by %s, which is not a trusted publisher.', 'lumia-tools' ),
+					__( 'This site only accepts connections from Claude and ChatGPT. The application asking to connect is published by %s, which is not a trusted publisher.', 'lumia-tools' ),
 					$host
 				),
 				[ 'status' => 400 ]
@@ -187,12 +187,13 @@ final class ClientRegistry {
 	}
 
 	/**
-	 * Trusted publishers: hosts whose metadata documents identify Claude.
+	 * Trusted publishers: hosts whose metadata documents identify Claude
+	 * (`claude.ai`) or ChatGPT (`chatgpt.com`).
 	 *
 	 * @return string[] Lowercased host names.
 	 */
 	public static function trusted_publishers(): array {
-		$hosts = Compat::apply_filters( 'mcp_connect_trusted_publishers', [ 'claude.ai' ] );
+		$hosts = Compat::apply_filters( 'mcp_connect_trusted_publishers', [ 'claude.ai', 'chatgpt.com' ] );
 		if ( ! is_array( $hosts ) ) {
 			return [];
 		}
@@ -555,7 +556,7 @@ final class ClientRegistry {
 			);
 		}
 
-		if ( isset( $document['token_endpoint_auth_method'] ) && 'none' !== $document['token_endpoint_auth_method'] ) {
+		if ( ! self::can_be_public( $document ) ) {
 			return new \WP_Error(
 				'invalid_client',
 				__( 'The application requires a client authentication method this site does not support. Only public clients can connect.', 'lumia-tools' ),
@@ -572,6 +573,27 @@ final class ClientRegistry {
 			'publisher'     => $host,
 			'redirect_uris' => $redirect_uris,
 		];
+	}
+
+	/**
+	 * Whether a metadata document lets the client authenticate as a public
+	 * client (`none`), the only method this site supports.
+	 *
+	 * `token_endpoint_auth_method` is the client's preferred method, not the
+	 * only one it can use: ChatGPT's document says `private_key_jwt` there,
+	 * and lists `none` in `token_endpoint_auth_methods_supported`. It picks
+	 * from what our metadata advertises (`none` only), so a document that
+	 * lists `none` there is accepted whatever its preference.
+	 *
+	 * @param array<mixed> $document Decoded JSON object.
+	 */
+	private static function can_be_public( array $document ): bool {
+		$methods = $document['token_endpoint_auth_methods_supported'] ?? null;
+		if ( is_array( $methods ) && in_array( 'none', $methods, true ) ) {
+			return true;
+		}
+
+		return ! isset( $document['token_endpoint_auth_method'] ) || 'none' === $document['token_endpoint_auth_method'];
 	}
 
 	/**
